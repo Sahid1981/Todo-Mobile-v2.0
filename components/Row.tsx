@@ -1,15 +1,30 @@
 import { StykeSheet, View, Text } from 'react-native'
 import { Task } from '../types/Todo'
+import { TouchableOpacity } from 'react-native'
 
 interface TodoItemProps {
     item: Task
+    deleteTodo: (id: number) => Promise<void>;
+    toggleTodo: (id: number, completed: number) => Promise<void>
 }
 
-export default function Row({item}: TodoItemProps) {
+export default function Row({item, deleteTodo, toggleTodo }: TodoItemProps) {
     return (
-        <View style={styles.todoItem}>
-            <Text style={StyleSheet.todoText}>{item.text}</Text>
-        </View>
+        <TouchableOpacity
+            style={{ flex: 1 }}
+            onPress={() => toggleTodo(item.id, item.completed)}
+            accesbilityRole="button"
+            accessibilityLabel={item.completed
+                ? `Mark ${item.text} as incomplete`
+                : `Mark ${item.text} as completed`}
+        >
+            <Text style={[
+                styles.todoText,
+                item.completed && styles.completedText
+            ]}>
+                {item.text}
+            </Text>
+        </TouchableOpacity>
     )
 }
 
