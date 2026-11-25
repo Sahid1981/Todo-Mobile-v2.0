@@ -3,16 +3,15 @@ import { Task } from '../types/Todo'
 
 interface TodoItemProps {
     item: Task,
-    deleteTodo: (id: number) => Promise<void>,
-    toggleTodo: (id: number, completed: number) => Promise<void>
+    toggleTodo: (id: number) => void
 }
 
-export default function Row({ item, deleteTodo, toggleTodo }: TodoItemProps) {
+export default function Row({ item, toggleTodo }: TodoItemProps) {
     return (
         <View style={styles.todoItem}>
             <TouchableOpacity
                 style={{ flex: 1 }}
-                onPress={() => toggleTodo(item.id, item.completed)}
+                onPress={() => toggleTodo(item.id)}
                 accessibilityRole="button"
                 accessibilityLabel={item.completed
                     ? `Mark ${item.text} as incomplete`
@@ -24,12 +23,6 @@ export default function Row({ item, deleteTodo, toggleTodo }: TodoItemProps) {
                 ]}>
                     {item.text}
                 </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-                style={styles.deleteButton}
-                onPress={() => deleteTodo(item.id)}
-            >
-                <Text style={styles.deleteButtonText}>Delete</Text>
             </TouchableOpacity>
         </View>
     )
@@ -55,14 +48,5 @@ const styles = StyleSheet.create({
         textDecorationLine: 'line-through',
         color: '#999',
     },
-    deleteButton: {
-        backgroundColor: '#FF3B30',
-        paddingHorizontal: 15,
-        paddingVertical: 8,
-        borderRadius: 6,
-    },
-    deleteButtonText: {
-        color: 'white',
-        fontWeight: '600',
-    },
+
 })
