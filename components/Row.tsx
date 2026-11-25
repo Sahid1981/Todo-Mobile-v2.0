@@ -17,10 +17,12 @@ export default function Row({ item, toggleTodo }: TodoItemProps) {
                     ? `Mark ${item.text} as incomplete`
                     : `Mark ${item.text} as completed`}
             >
-                <Text style={[
-                    styles.todoText,
-                    item.completed === 1 && styles.completedText
-                ]}>
+                <Text 
+                    key={item.completed} 
+                    style={[
+                        styles.todoText,
+                        item.completed === 1 && styles.completedText
+                    ]}>
                     {item.text}
                 </Text>
             </TouchableOpacity>
@@ -43,10 +45,11 @@ const styles = StyleSheet.create({
     todoText: {
         flex: 1,
         color: '#000',
+        textDecorationLine: 'none',
     },
     completedText: {
         textDecorationLine: 'line-through',
-        color: '#999',
+        color: '#c7c7c7',
     },
 
 })
