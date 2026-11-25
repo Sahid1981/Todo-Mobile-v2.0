@@ -1,30 +1,37 @@
-import { StykeSheet, View, Text } from 'react-native'
+import { StyleSheet, View, Text, TouchableOpacity } from 'react-native'
 import { Task } from '../types/Todo'
-import { TouchableOpacity } from 'react-native'
 
 interface TodoItemProps {
-    item: Task
-    deleteTodo: (id: number) => Promise<void>;
+    item: Task,
+    deleteTodo: (id: number) => Promise<void>,
     toggleTodo: (id: number, completed: number) => Promise<void>
 }
 
-export default function Row({item, deleteTodo, toggleTodo }: TodoItemProps) {
+export default function Row({ item, deleteTodo, toggleTodo }: TodoItemProps) {
     return (
-        <TouchableOpacity
-            style={{ flex: 1 }}
-            onPress={() => toggleTodo(item.id, item.completed)}
-            accesbilityRole="button"
-            accessibilityLabel={item.completed
-                ? `Mark ${item.text} as incomplete`
-                : `Mark ${item.text} as completed`}
-        >
-            <Text style={[
-                styles.todoText,
-                item.completed && styles.completedText
-            ]}>
-                {item.text}
-            </Text>
-        </TouchableOpacity>
+        <View style={styles.todoItem}>
+            <TouchableOpacity
+                style={{ flex: 1 }}
+                onPress={() => toggleTodo(item.id, item.completed)}
+                accessibilityRole="button"
+                accessibilityLabel={item.completed
+                    ? `Mark ${item.text} as incomplete`
+                    : `Mark ${item.text} as completed`}
+            >
+                <Text style={[
+                    styles.todoText,
+                    item.completed === 1 && styles.completedText
+                ]}>
+                    {item.text}
+                </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+                style={styles.deleteButton}
+                onPress={() => deleteTodo(item.id)}
+            >
+                <Text style={styles.deleteButtonText}>Delete</Text>
+            </TouchableOpacity>
+        </View>
     )
 }
 
@@ -42,6 +49,20 @@ const styles = StyleSheet.create({
     },
     todoText: {
         flex: 1,
-        color: 'black',
+        color: '#000',
+    },
+    completedText: {
+        textDecorationLine: 'line-through',
+        color: '#999',
+    },
+    deleteButton: {
+        backgroundColor: '#FF3B30',
+        paddingHorizontal: 15,
+        paddingVertical: 8,
+        borderRadius: 6,
+    },
+    deleteButtonText: {
+        color: 'white',
+        fontWeight: '600',
     },
 })
