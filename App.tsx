@@ -1,52 +1,13 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, Text} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Task } from './types/Todo';
 import Row from './components/Row';
 import AddTask from './components/AddTask';
-
-const STORED_ID = 'tasks'
+import useTodos from './hooks/useTodos';
 
 export default function App() {
-  const [tasks, setTasks] = useState<Task[]>([])
-  
-  useEffect(() => {
-    const loadTasks = async () => {
-      try {
-        const json = await AsyncStorage.getItem(STORED_ID)
-        if (json !== null) {
-          setTasks(JSON.parse(json))
-        }
-      } catch (e) {
-        console.error
-      }
-    }
-    loadTasks()
-  }, [])
-
-  const saveTasks = async (newTasks: Task[]) => {
-    setTasks(newTasks)
-    try {
-      await AsyncStorage.setItem(STORED_ID, JSON.stringify(newTasks))
-    } catch(e) {
-      console.error(e)
-    }
-  }
-
-  const addTodo = (text: string) => {
-    const task: Task = { id: Date.now(), text, completed: 0 }
-    saveTasks([...tasks, task])
-  }
-
-  const toggleTodo = (id: number) => {
-    saveTasks(tasks.map(task =>
-      task.id === id
-      ? { ...task, completed: task.completed ? 0 : 1 }
-      : task
-    ))  
-  };
+  const { tasks, addTodo, removeTodo, toggleTodo } = useTodos()
 
   return (
     <SafeAreaProvider>
@@ -60,6 +21,7 @@ export default function App() {
             <Row
               item={item}
               toggleTodo={toggleTodo}
+              removeTodo={removeTodo}
             />
           )}
         />
